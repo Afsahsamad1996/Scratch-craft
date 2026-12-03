@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">ScratchCraft</string>
+    <string name="tagline_subtitle">From Scratch DIY Studio</string>
+    <string name="auth_headline">Turn anything you own into a viral Pinterest creation.</string>
+    <string name="auth_subcopy">Analyze any object, source free or local materials, preview edits in live AR, direct your maker character storyboard, and sell to the right audience.</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="nav_inspire">Pinboard</string>
+    <string name="nav_create">Create</string>
+    <string name="nav_ar">AR Studio</string>
+    <string name="nav_strategy">Grow &amp; Sell</string>
+    <string name="cd_studio_hero">Sunlit artisanal DIY workbench flatlay</string>
+    <string name="cd_maker_avatar">Maker host character portrait</string>
+    <string name="cd_pin_lamp">Upcycled fluted amber bottle brass lamp</string>
+    <string name="cd_pin_organizer">Repurposed skateboard deck floating wall shelf</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_share_script">Share video script and captions</string>
+</resources>

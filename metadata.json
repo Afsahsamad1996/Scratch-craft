@@ -1,0 +1,6 @@
+{
+  "name": "ScratchCraft",
+  "description": "Pinterest-inspired DIY recreation, modification, AR preview, illustrated maker storyboards, local sourcing, and viral monetization studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

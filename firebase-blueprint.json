@@ -1,0 +1,158 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Maker persona settings, preferred Pinterest DIY aesthetic, and local sourcing region.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Maker display name."
+        },
+        "makerCharacterName": {
+          "type": "string",
+          "description": "Default character host name for step-by-step video storyboards."
+        },
+        "makerCharacterStyle": {
+          "type": "string",
+          "description": "Visual style description for the recurring maker character."
+        },
+        "preferredAesthetic": {
+          "type": "string",
+          "description": "Preferred Pinterest DIY aesthetic direction."
+        },
+        "cityOrRegion": {
+          "type": "string",
+          "description": "Optional city or neighborhood for local hardware and salvage searches."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "makerCharacterName",
+        "makerCharacterStyle",
+        "preferredAesthetic",
+        "cityOrRegion",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CraftProject": {
+      "title": "CraftProject",
+      "description": "Saved From-Scratch DIY recreation, modification, or upgrade blueprint including materials, steps, maker storyboard, and viral monetization plan.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Catchy Pinterest-ready DIY project title."
+        },
+        "sourceItem": {
+          "type": "string",
+          "description": "Base item or product being recreated or modified."
+        },
+        "aestheticStyle": {
+          "type": "string",
+          "description": "Visual aesthetic style."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["RECREATE", "MODIFY", "UPGRADE", "REPURPOSE"],
+          "description": "DIY transformation mode."
+        },
+        "competenceScore": {
+          "type": "integer",
+          "description": "0 to 100 suitability and maker competence score."
+        },
+        "competenceSummary": {
+          "type": "string",
+          "description": "Analysis of suitability for recreation and next-project skills."
+        },
+        "makerCharacterName": {
+          "type": "string",
+          "description": "Name of the maker character starring in the stage-by-stage guide."
+        },
+        "makerCharacterLook": {
+          "type": "string",
+          "description": "Visual description of the maker character."
+        },
+        "materials": {
+          "type": "array",
+          "description": "Needed supplies with free-source tips and local purchase queries."
+        },
+        "steps": {
+          "type": "array",
+          "description": "Step-by-step instructions, video captions, character actions, and AR hints."
+        },
+        "viralStrategy": {
+          "type": "object",
+          "description": "Viral video hooks, target buyer audience, marketplaces, and profit margin pricing."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["DRAFT", "BUILDING", "READY_TO_SELL", "PUBLISHED"],
+          "description": "Current workflow stage."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the project is pinned to the top of the studio board."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "sourceItem",
+        "aestheticStyle",
+        "mode",
+        "competenceScore",
+        "competenceSummary",
+        "makerCharacterName",
+        "makerCharacterLook",
+        "materials",
+        "steps",
+        "viralStrategy",
+        "status",
+        "pinned",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user maker persona, preferred Pinterest aesthetic, and local sourcing settings."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/CraftProject" },
+      "description": "Per-user DIY blueprints, checklists, maker video storyboards, and marketplace monetization plans."
+    }
+  }
+}

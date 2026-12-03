@@ -1,0 +1,219 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+               'userId',
+               'displayName',
+               'makerCharacterName',
+               'makerCharacterStyle',
+               'preferredAesthetic',
+               'cityOrRegion',
+               'createdAt',
+               'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'userId',
+               'displayName',
+               'makerCharacterName',
+               'makerCharacterStyle',
+               'preferredAesthetic',
+               'cityOrRegion',
+               'createdAt',
+               'updatedAt'
+             ]) &&
+             data.userId is string && data.userId == request.auth.uid && data.userId.size() <= 128 &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             data.makerCharacterName is string && data.makerCharacterName.size() >= 1 && data.makerCharacterName.size() <= 80 &&
+             data.makerCharacterStyle is string && data.makerCharacterStyle.size() <= 400 &&
+             data.preferredAesthetic is string && data.preferredAesthetic.size() >= 1 && data.preferredAesthetic.size() <= 80 &&
+             data.cityOrRegion is string && data.cityOrRegion.size() <= 120 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidViralStrategy(vs) {
+      return vs is map &&
+             vs.keys().hasAll([
+               'hookLine',
+               'videoTitle',
+               'captionTemplate',
+               'hashtags',
+               'targetAudience',
+               'bestMarketplaces',
+               'suggestedPriceUsd',
+               'estimatedMaterialCostUsd',
+               'viralScore',
+               'contentPillars'
+             ]) &&
+             vs.keys().hasOnly([
+               'hookLine',
+               'videoTitle',
+               'captionTemplate',
+               'hashtags',
+               'targetAudience',
+               'bestMarketplaces',
+               'suggestedPriceUsd',
+               'estimatedMaterialCostUsd',
+               'viralScore',
+               'contentPillars'
+             ]) &&
+             vs.hookLine is string && vs.hookLine.size() <= 300 &&
+             vs.videoTitle is string && vs.videoTitle.size() <= 160 &&
+             vs.captionTemplate is string && vs.captionTemplate.size() <= 1500 &&
+             vs.hashtags is list && vs.hashtags.size() <= 20 && (vs.hashtags.size() == 0 || vs.hashtags[0] is string) &&
+             vs.targetAudience is string && vs.targetAudience.size() <= 400 &&
+             vs.bestMarketplaces is list && vs.bestMarketplaces.size() <= 10 && (vs.bestMarketplaces.size() == 0 || vs.bestMarketplaces[0] is string) &&
+             vs.suggestedPriceUsd is number && vs.suggestedPriceUsd >= 0 && vs.suggestedPriceUsd <= 100000 &&
+             vs.estimatedMaterialCostUsd is number && vs.estimatedMaterialCostUsd >= 0 && vs.estimatedMaterialCostUsd <= 100000 &&
+             vs.viralScore is int && vs.viralScore >= 0 && vs.viralScore <= 100 &&
+             vs.contentPillars is list && vs.contentPillars.size() <= 10 && (vs.contentPillars.size() == 0 || vs.contentPillars[0] is string);
+    }
+
+    function isValidCraftProject(data) {
+      return data.keys().hasAll([
+               'userId',
+               'title',
+               'sourceItem',
+               'aestheticStyle',
+               'mode',
+               'competenceScore',
+               'competenceSummary',
+               'makerCharacterName',
+               'makerCharacterLook',
+               'materials',
+               'steps',
+               'viralStrategy',
+               'status',
+               'pinned',
+               'createdAt',
+               'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'userId',
+               'title',
+               'sourceItem',
+               'aestheticStyle',
+               'mode',
+               'competenceScore',
+               'competenceSummary',
+               'makerCharacterName',
+               'makerCharacterLook',
+               'materials',
+               'steps',
+               'viralStrategy',
+               'status',
+               'pinned',
+               'createdAt',
+               'updatedAt'
+             ]) &&
+             data.userId is string && data.userId == request.auth.uid && data.userId.size() <= 128 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
+             data.sourceItem is string && data.sourceItem.size() >= 1 && data.sourceItem.size() <= 140 &&
+             data.aestheticStyle is string && data.aestheticStyle.size() >= 1 && data.aestheticStyle.size() <= 80 &&
+             data.mode in ['RECREATE', 'MODIFY', 'UPGRADE', 'REPURPOSE'] &&
+             data.competenceScore is int && data.competenceScore >= 0 && data.competenceScore <= 100 &&
+             data.competenceSummary is string && data.competenceSummary.size() <= 800 &&
+             data.makerCharacterName is string && data.makerCharacterName.size() >= 1 && data.makerCharacterName.size() <= 80 &&
+             data.makerCharacterLook is string && data.makerCharacterLook.size() <= 400 &&
+             data.materials is list && data.materials.size() <= 30 && (data.materials.size() == 0 || data.materials[0] is map) &&
+             data.steps is list && data.steps.size() <= 20 && (data.steps.size() == 0 || data.steps[0] is map) &&
+             isValidViralStrategy(data.viralStrategy) &&
+             data.status in ['DRAFT', 'BUILDING', 'READY_TO_SELL', 'PUBLISHED'] &&
+             data.pinned is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'displayName',
+                         'makerCharacterName',
+                         'makerCharacterStyle',
+                         'preferredAesthetic',
+                         'cityOrRegion',
+                         'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /projects/{projectId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(projectId);
+        allow list: if isOwner(userId) && isValidId(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(projectId) &&
+                         isValidCraftProject(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(projectId) &&
+                         isValidCraftProject(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         (
+                           // Action 1: Toggle pin or workflow status
+                           incoming().diff(existing()).affectedKeys().hasOnly(['pinned', 'updatedAt']) ||
+                           incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) ||
+                           // Action 2: Update materials checklist or steps progress
+                           incoming().diff(existing()).affectedKeys().hasOnly(['materials', 'updatedAt']) ||
+                           incoming().diff(existing()).affectedKeys().hasOnly(['steps', 'status', 'updatedAt']) ||
+                           incoming().diff(existing()).affectedKeys().hasOnly(['steps', 'updatedAt']) ||
+                           // Action 3: Update maker character, pricing, or viral strategy details
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'title',
+                             'aestheticStyle',
+                             'makerCharacterName',
+                             'makerCharacterLook',
+                             'viralStrategy',
+                             'updatedAt'
+                           ])
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(projectId);
+      }
+    }
+  }
+}
