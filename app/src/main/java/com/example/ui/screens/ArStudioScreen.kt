@@ -211,7 +211,7 @@ fun ArStudioScreen(
             } else {
                 // Workbench preview canvas when camera is not granted or paused
                 Image(
-                    painter = painterResource(id = R.drawable.img_studio_hero_1796289946153),
+                    painter = painterResource(id = R.drawable.img_studio_hero_1796297853354),
                     contentDescription = "Workbench AR preview backdrop",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier

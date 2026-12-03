@@ -163,7 +163,7 @@ val CuratedPinStarters = listOf(
         aesthetic = "Warm Minimalist Craft",
         mode = CraftMode.UPGRADE,
         aspectRatio = 0.78f,
-        imageRes = R.drawable.img_pin_lamp_1796289948895,
+        imageRes = R.drawable.img_pin_lamp_1796297855684,
         viralHookPreview = "$0 bottle -> $95 boutique brass table lamp"
     ),
     PinStarterIdea(
@@ -173,7 +173,7 @@ val CuratedPinStarters = listOf(
         aesthetic = "Japandi Wood & Linen",
         mode = CraftMode.REPURPOSE,
         aspectRatio = 0.72f,
-        imageRes = R.drawable.img_pin_organizer_1796289948888,
+        imageRes = R.drawable.img_pin_organizer_1796297857567,
         viralHookPreview = "Old deck -> Floating oak & brass key shelf"
     ),
     PinStarterIdea(
@@ -183,7 +183,7 @@ val CuratedPinStarters = listOf(
         aesthetic = "Brushed Brass Industrial",
         mode = CraftMode.RECREATE,
         aspectRatio = 1.25f,
-        imageRes = R.drawable.img_studio_hero_1796289946153,
+        imageRes = R.drawable.img_studio_hero_1796297853354,
         viralHookPreview = "Scrap lumber -> Pinterest heirloom organizer"
     )
 )

@@ -278,7 +278,7 @@ fun CreateLabScreen(
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Image(
-                            painter = painterResource(id = R.drawable.img_maker_avatar_1796289947275),
+                            painter = painterResource(id = R.drawable.img_maker_avatar_1796297855368),
                             contentDescription = "Maker host avatar",
                             contentScale = ContentScale.Crop,
                             modifier = Modifier

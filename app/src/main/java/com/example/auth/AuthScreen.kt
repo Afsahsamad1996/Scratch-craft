@@ -101,7 +101,7 @@ fun AuthScreen(
                     .clip(RoundedCornerShape(28.dp))
             ) {
                 Image(
-                    painter = painterResource(id = R.drawable.img_studio_hero_1796289946153),
+                    painter = painterResource(id = R.drawable.img_studio_hero_1796297853354),
                     contentDescription = stringResource(id = R.string.cd_studio_hero),
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize()
@@ -156,7 +156,7 @@ fun AuthScreen(
                     horizontalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     Image(
-                        painter = painterResource(id = R.drawable.img_maker_avatar_1796289947275),
+                        painter = painterResource(id = R.drawable.img_maker_avatar_1796297855368),
                         contentDescription = stringResource(id = R.string.cd_maker_avatar),
                         contentScale = ContentScale.Crop,
                         modifier = Modifier

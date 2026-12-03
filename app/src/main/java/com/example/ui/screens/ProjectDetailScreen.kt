@@ -569,7 +569,7 @@ private fun CharacterVideoStepsTab(
                                     }
                                     else -> {
                                         Image(
-                                            painter = painterResource(id = R.drawable.img_studio_hero_1796289946153),
+                                            painter = painterResource(id = R.drawable.img_studio_hero_1796297853354),
                                             contentDescription = "Workshop stage preview",
                                             contentScale = ContentScale.Crop,
                                             modifier = Modifier.fillMaxSize()
@@ -622,7 +622,7 @@ private fun CharacterVideoStepsTab(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 Image(
-                                    painter = painterResource(id = R.drawable.img_maker_avatar_1796289947275),
+                                    painter = painterResource(id = R.drawable.img_maker_avatar_1796297855368),
                                     contentDescription = project.makerCharacterName,
                                     contentScale = ContentScale.Crop,
                                     modifier = Modifier
